@@ -14,9 +14,16 @@ app.use(express.json());
 
 // MongoDB Connection
 if (config.MONGODB_URI) {
-    mongoose.connect(config.MONGODB_URI)
+    console.log('⏳ Connecting to MongoDB...');
+    mongoose.connect(config.MONGODB_URI, {
+        serverSelectionTimeoutMS: 5000 // 5 seconds timeout
+    })
         .then(() => console.log('✅ Connected to MongoDB Atlas'))
-        .catch(err => console.error('❌ MongoDB Connection Error:', err));
+        .catch(err => {
+            console.error('❌ MongoDB Connection Error!');
+            console.error('Possible Reason: Your IP might not be whitelisted in MongoDB Atlas.');
+            console.error('Error Details:', err.message);
+        });
 } else {
     console.warn('⚠️ WARNING: MONGODB_URI not found in environment variables.');
 }
