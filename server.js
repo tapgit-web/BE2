@@ -31,9 +31,14 @@ if (config.MONGODB_URI) {
 // Routes
 app.use('/', activateRoute);
 
-// Basic health check
+// Better health check to help debugging connection issues
 app.get('/health', (req, res) => {
-    res.json({ status: 'running' });
+    res.json({
+        status: 'running',
+        dbConnectivity: mongoose.connection.readyState === 1 ? "Connected" : "Disconnected",
+        dbState: mongoose.connection.readyState, // 0=disconnected, 1=connected, 2=connecting, 3=disconnecting
+        timestamp: new Date().toISOString()
+    });
 });
 
 // Secret Admin Route to view licenses

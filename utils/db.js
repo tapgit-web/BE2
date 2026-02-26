@@ -59,7 +59,7 @@ const db = {
             return await License.find({});
         } catch (error) {
             console.error('Error reading licenses:', error);
-            return [];
+            throw error; // Throw so server.js handles it as a 500 error
         }
     }
 };
