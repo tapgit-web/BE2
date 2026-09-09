@@ -17,7 +17,23 @@ const LicenseSchema = new mongoose.Schema({
         type: String,
         default: 'null'
     },
+    name: {
+        type: String,
+        default: 'null'
+    },
     activatedAt: {
+        type: Date,
+        default: null
+    },
+    licenseType: {
+        type: String,
+        default: 'Lifetime'
+    },
+    brandName: {
+        type: String,
+        default: 'Temptrek'
+    },
+    expiryDate: {
         type: Date,
         default: null
     }
