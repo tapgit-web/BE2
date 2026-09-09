@@ -34,10 +34,7 @@ async function migrate() {
                     key: item.key.toUpperCase(),
                     status: item.status || 'new',
                     hwid: item.hwid || 'null',
-                    activatedAt: item.activatedAt ? new Date(item.activatedAt) : null,
-                    licenseType: item.licenseType || 'Lifetime',
-                    brandName: item.brandName || 'Temptrek',
-                    expiryDate: item.expiryDate ? new Date(item.expiryDate) : null
+                    activatedAt: item.activatedAt ? new Date(item.activatedAt) : null
                 },
                 { upsert: true, new: true }
             );
